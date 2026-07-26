@@ -31,7 +31,6 @@ Display your currently playing Spotify track with a clean, customizable design. 
 - OBS Studio
 - Spotify Premium account
 - Node.js
-- Spotify Developer account
 
 ---
 
