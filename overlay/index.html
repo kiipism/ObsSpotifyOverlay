@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spotify Overlay</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="overlay">
+    <div class="album-side">
+        <img id="album-art" src="" alt="Album art">
+        <div id="player-status" class="status-chip">Waiting</div>
+    </div>
+
+    <div class="info">
+        <div id="song-title">Waiting for Spotify...</div>
+        <div id="artist">Connect Spotify</div>
+
+        <div class="progress-block">
+            <div class="progress-container">
+                <div id="progress"></div>
+            </div>
+
+            <div class="time-row">
+                <span id="current-time">0:00</span>
+                <span class="divider">/</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

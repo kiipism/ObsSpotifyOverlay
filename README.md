@@ -68,7 +68,7 @@ https://developer.spotify.com/dashboard
 
 ## 3. Configure
 
-Add your Spotify credentials too the .env file under /server/:
+Add your Spotify credentials too the .env.example and remove .example from the file, file is located under /server/:
 
     Client ID
     Client Secret
