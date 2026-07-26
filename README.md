@@ -19,9 +19,8 @@ Display your currently playing Spotify track with a clean, customizable design. 
 - Open source and free to use
 - OBS Studio support
 - Editable overlay design
-- Dynamic album artwork backgrounds
-- Album-based colors
-- Lightweight performance
+- Album based changing colors
+- Lightweight built for performance
 
 ---
 
