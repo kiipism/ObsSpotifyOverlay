@@ -1,0 +1,184 @@
+﻿/*
+  Default theme for Spotify Now Playing Overlay
+    Made by: Kiipism
+    9/14/2026
+*/
+
+
+* {
+    box-sizing: border-box;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+#overlay {
+    width: min(96vw, 640px);
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 18px;
+    background: var(--overlay-bg, #0a0a0a);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--overlay-border, rgba(255, 255, 255, 0.08));
+    border-radius: 28px;
+    box-shadow: 0 28px 80px var(--overlay-shadow, rgba(0, 0, 0, 0.55));
+    color: #fff;
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#overlay.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.album-side {
+    position: relative;
+    min-width: 150px;
+    min-height: 150px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#album-art {
+    width: 150px;
+    height: 150px;
+    border-radius: 24px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+#album-art.animated {
+    animation: float 8s ease-in-out infinite;
+}
+
+.album-side::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: radial-gradient(circle at 24% 24%, rgba(30, 215, 96, 0.14), transparent 30%),
+        radial-gradient(circle at 72% 82%, rgba(29, 185, 84, 0.09), transparent 24%);
+    pointer-events: none;
+}
+
+.status-chip {
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translate(-50%, 50%);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.65);
+    color: var(--title-color, #ffffff);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.15), 0 0 18px var(--progress-glow, rgba(29, 185, 84, 0.9));
+    box-shadow: 0 0 28px var(--progress-glow, rgba(29, 185, 84, 0.35));
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: auto;
+}
+
+#song-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--title-color, #ffffff);
+}
+
+#artist {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.72);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.progress-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    min-height: 70px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: var(--progress-bg, rgba(255, 255, 255, 0.12));
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--progress-start, #1DB954) 0%, var(--progress-end, #1ED760) 100%);
+    box-shadow: 0 0 16px var(--progress-glow, rgba(29, 185, 84, 0.4));
+    transition: width 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.time-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--time-text, #b3b3b3);
+    font-size: 0.98rem;
+    margin-top: 6px;
+}
+
+.divider {
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
